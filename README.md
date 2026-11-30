@@ -6,7 +6,7 @@ Agent skills for AI coding agents working with [Siebly](https://siebly.io)'s ope
 
 | Skill | What it helps with |
 | --- | --- |
-| [`siebly-crypto-exchange-api`](skills/siebly-crypto-exchange-api/SKILL.md) | Building, inspecting or changing Node.js and JavaScript integrations with exchange REST and WebSocket APIs using Siebly SDKs |
+| [`siebly-crypto-exchange-api`](skills/siebly-crypto-exchange-api/SKILL.md) | Building, inspecting or changing JavaScript or TypeScript integrations (Node.js, Bun, Deno, browser, React Native or edge runtimes) with exchange REST and WebSocket APIs using Siebly SDKs, including when a language has not been chosen yet |
 
 The canonical copy is also published at [siebly.io/.well-known/agent-skills/siebly-crypto-exchange-api/SKILL.md](https://siebly.io/.well-known/agent-skills/siebly-crypto-exchange-api/SKILL.md).
 
