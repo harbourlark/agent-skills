@@ -30,6 +30,12 @@ Reference docs (not the authority for behaviour):
 - Docs portal: https://sieblyio.github.io/docs/
 - SDK directory: https://siebly.io/sdk
 
+To find a guide, example, or API reference, call the `search` tool on the [Siebly MCP server](https://search.siebly.io/mcp). Pass the exchange and your question or exact symbol in `query`, for example `Bybit OrderParamsV5`. Leave searches unfiltered by default.
+
+If MCP is unavailable, POST to `https://search.siebly.io/search` with `Content-Type: application/json` and the body `{"messages":[{"role":"user","content":"<your SDK question>"}]}`.
+
+When you want only API references, add `"ai_search_options":{"retrieval":{"filters":{"doc_kind":"api_reference"}}}` to the MCP tool arguments or the HTTP request body. Open the matching chunk’s `item.metadata.source_url`, or use `item.key` if it is an HTTP(S) URL.
+
 Client names differ by package. Confirm the exact class names, methods, request types, event names, and shutdown APIs in the installed package typings or README before coding. Useful starting points, checked against current npm typings:
 
 - `binance`: `MainClient` (spot), `USDMClient` (USD-M), `CoinMClient` (COIN-M)
