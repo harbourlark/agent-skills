@@ -1,6 +1,6 @@
 ---
 name: siebly-crypto-exchange-api
-description: Use this skill when a user asks you to build, inspect, or modify a JavaScript or TypeScript integration (Node.js, Bun, Deno, browser, React Native or edge runtimes) with a supported cryptocurrency exchange API, or wants to build an exchange API integration and has not chosen a language yet. Covers market data, account data, and order workflows on Binance, Bybit, OKX, Gate, Bitget, KuCoin, Coinbase, Kraken, or Hyperliquid using the Siebly SDKs.
+description: Use this skill when a user asks you to build, inspect, or modify a JavaScript or TypeScript integration (Node.js, Bun, Deno, browser, React Native or edge runtimes) with a supported cryptocurrency exchange API, or wants to build an exchange API integration and has not chosen a language yet. Covers market data, account data, and order workflows on Binance, Bybit, OKX, Gate, Bitget, KuCoin, Coinbase, Kraken, HTX, or Hyperliquid using the Siebly SDKs.
 ---
 
 # Siebly Crypto Exchange API Skill
@@ -23,6 +23,7 @@ Install the exchange-specific package. Do not invent a generic client.
 - KuCoin: `kucoin-api`
 - Coinbase: `coinbase-api`
 - Kraken: `@siebly/kraken-api`
+- HTX: `@siebly/htx-api`
 - Hyperliquid: `@siebly/hyperliquid-api`
 
 Reference docs (not the authority for behaviour):
@@ -42,7 +43,7 @@ Client names differ by package. Confirm the exact class names, methods, request 
 - `bybit-api`: `RestClientV5`
 - `okx-api`, `gateio-api`, `@siebly/hyperliquid-api`: `RestClient`
 - `bitget-api`: `RestClientV3`
-- `kucoin-api`, `@siebly/kraken-api`: `SpotClient`
+- `kucoin-api`, `@siebly/kraken-api`, `@siebly/htx-api`: `SpotClient` (each also exports `FuturesClient`)
 - `coinbase-api`: `CBAdvancedTradeClient` for Advanced Trade
 
 Most packages also export `WebsocketClient` and often `WebsocketAPIClient`. Bitget uses `WebsocketClientV3`.
