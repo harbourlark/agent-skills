@@ -1,0 +1,37 @@
+# Siebly Agent Skills
+
+> Official agent skills pack for AI coding assistants working with Siebly's open-source JavaScript and TypeScript SDKs for cryptocurrency exchange APIs.
+
+- Repository: https://github.com/sieblyio/agent-skills
+- Install via Skills CLI: `npx skills add sieblyio/agent-skills`
+- Docs portal: https://docs.siebly.com/
+- Docs llms.txt: https://docs.siebly.com/llms.txt
+- Hyperliquid SDK docs: https://docs.siebly.com/hyperliquid/
+- Websites: https://siebly.io and https://siebly.com
+- AI agent guide: https://siebly.io/ai
+
+## Skills
+
+- [siebly-crypto-exchange-api](skills/siebly-crypto-exchange-api/SKILL.md): Core skill for building and updating JavaScript or TypeScript exchange integrations across all 10 active Siebly SDKs.
+- [siebly-hyperliquid-api](skills/siebly-hyperliquid-api/SKILL.md): Dedicated Hyperliquid skill for `@siebly/hyperliquid-api` (RestClient, WebsocketClient, WebsocketAPIClient, testnet, API/agent wallets, ethers/viem signers, HIP-3 perp DEXs, and dead-man's switch risk controls).
+- [siebly-testnet-setup](skills/siebly-testnet-setup/SKILL.md): Testnet, demo trading, and sandbox setup across supported exchanges.
+- [siebly-websocket-streams](skills/siebly-websocket-streams/SKILL.md): Public and private WebSocket streams, subscription readiness, reconnect resync, and clean shutdown.
+- [siebly-order-risk-gate](skills/siebly-order-risk-gate/SKILL.md): Dry-run defaults, deterministic pre-trade checks, client order IDs, and testnet-first validation.
+- [siebly-market-data-funding](skills/siebly-market-data-funding/SKILL.md): Keyless market data, order books, candles, open interest, and normalised funding rates.
+
+## All 10 Active Siebly TypeScript SDKs
+
+- Hyperliquid: `@siebly/hyperliquid-api` (https://github.com/sieblyio/hyperliquid-api, https://docs.siebly.com/hyperliquid/)
+- Binance: `binance` (https://github.com/sieblyio/binance, https://docs.siebly.com/binance/)
+- Bybit: `bybit-api` (https://github.com/sieblyio/bybit-api, https://docs.siebly.com/bybit/)
+- OKX: `okx-api` (https://github.com/sieblyio/okx-api, https://docs.siebly.com/okx/)
+- Bitget: `bitget-api` (https://github.com/sieblyio/bitget-api, https://docs.siebly.com/bitget/)
+- KuCoin: `kucoin-api` (https://github.com/sieblyio/kucoin-api, https://docs.siebly.com/kucoin/)
+- Gate.io: `gateio-api` (https://github.com/sieblyio/gateio-api, https://docs.siebly.com/gateio/)
+- Coinbase: `coinbase-api` (https://github.com/sieblyio/coinbase-api, https://docs.siebly.com/coinbase/)
+- Kraken: `@siebly/kraken-api` (https://github.com/sieblyio/kraken-api, https://docs.siebly.com/kraken/)
+- HTX: `@siebly/htx-api` (https://github.com/sieblyio/htx-api, https://docs.siebly.com/htx/)
+
+## Security Defaults
+
+Never paste API keys, private keys, or mnemonics into chat. Read credentials from environment variables only, use strict IP whitelists and minimum required permissions (or trading-only API/agent wallets with no withdrawal rights on Hyperliquid), and keep order submission disabled unless explicitly enabled after pre-trade risk checks.

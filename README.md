@@ -13,6 +13,7 @@ The skills are written for Node.js with TypeScript, keep exchange work read-only
 | [`siebly-websocket-streams`](skills/siebly-websocket-streams/SKILL.md) | Public and private WebSocket streams: subscription readiness, REST backfill, reconnect resync, closed candles and clean shutdown |
 | [`siebly-order-risk-gate`](skills/siebly-order-risk-gate/SKILL.md) | Order workflows in dry run by default, with deterministic pre-trade checks, client order IDs and testnet-first validation |
 | [`siebly-market-data-funding`](skills/siebly-market-data-funding/SKILL.md) | Keyless public market data: tickers, order books, candles, open interest, funding rates normalised to 8 hours and APR, and spot-perp basis |
+| [`siebly-hyperliquid-api`](skills/siebly-hyperliquid-api/SKILL.md) | Hyperliquid REST, WebSocket, and WebSocket API integrations with `@siebly/hyperliquid-api`: keyless market data and account reads, testnet setup, API/agent wallets, ethers/viem signers, HIP-3 perp DEXs, and order risk controls |
 
 The canonical copy of the core skill is also published at [siebly.io/.well-known/agent-skills/siebly-crypto-exchange-api/SKILL.md](https://siebly.io/.well-known/agent-skills/siebly-crypto-exchange-api/SKILL.md).
 
