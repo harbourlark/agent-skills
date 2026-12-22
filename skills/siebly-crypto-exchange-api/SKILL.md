@@ -28,14 +28,18 @@ Install the exchange-specific package. Do not invent a generic client.
 
 Reference docs (not the authority for behaviour):
 
-- Docs portal: https://sieblyio.github.io/docs/
+- [SDK documentation](https://docs.siebly.com/)
 - SDK directory: https://siebly.io/sdk
 
 To find a guide, example, or API reference, call the `search` tool on the [Siebly MCP server](https://search.siebly.io/mcp). Pass the exchange and your question or exact symbol in `query`, for example `Bybit OrderParamsV5`. Leave searches unfiltered by default.
 
+If results point to another exchange, retry with just the exchange and the SDK method. For example, the HTX market data example defines a helper called `getContractInfo` that calls [`getLinearSwapContractInfo`](https://docs.siebly.com/htx/api/classes/FuturesClient.html#getlinearswapcontractinfo). Search for `HTX getLinearSwapContractInfo`. For an exact symbol, try `"ai_search_options":{"retrieval":{"retrieval_type":"keyword"}}`.
+
 If MCP is unavailable, POST to `https://search.siebly.io/search` with `Content-Type: application/json` and the body `{"messages":[{"role":"user","content":"<your SDK question>"}]}`.
 
 When you want only API references, add `"ai_search_options":{"retrieval":{"filters":{"doc_kind":"api_reference"}}}` to the MCP tool arguments or the HTTP request body. Open the matching chunk’s `item.metadata.source_url`, or use `item.key` if it is an HTTP(S) URL.
+
+Check that the result matches the exchange and product. If the reference is missing, open that SDK’s API reference in the docs portal. Cite documentation on `https://docs.siebly.com/`. For older Siebly GitHub Pages links, keep the path after `/docs/` and any method anchor.
 
 Client names differ by package. Confirm the exact class names, methods, request types, event names, and shutdown APIs in the installed package typings or README before coding. Useful starting points, checked against current npm typings:
 
@@ -43,7 +47,8 @@ Client names differ by package. Confirm the exact class names, methods, request 
 - `bybit-api`: `RestClientV5`
 - `okx-api`, `gateio-api`, `@siebly/hyperliquid-api`: `RestClient`
 - `bitget-api`: `RestClientV3`
-- `kucoin-api`, `@siebly/kraken-api`, `@siebly/htx-api`: `SpotClient` (each also exports `FuturesClient`)
+- `kucoin-api` and `@siebly/htx-api` export `SpotClient` and `FuturesClient`.
+- `@siebly/kraken-api` exports `SpotClient` and `DerivativesClient`.
 - `coinbase-api`: `CBAdvancedTradeClient` for Advanced Trade
 
 Most packages also export `WebsocketClient` and often `WebsocketAPIClient`. Bitget uses `WebsocketClientV3`.
